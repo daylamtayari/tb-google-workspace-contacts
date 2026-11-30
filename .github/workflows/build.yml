@@ -1,0 +1,50 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: "Validate Manifest"
+        run: |
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            const files = [
+              ...(m.background?.scripts ?? []),
+              m.options_ui?.page,
+            ].filter(Boolean);
+            const missing = files.filter((f) => !fs.existsSync(f));
+            if (missing.length) {
+              console.error("Missing files referenced by manifest.json:", missing);
+              process.exit(1);
+            }
+            console.log(`manifest.json OK (version ${m.version}, ${files.length} files)`);
+          '
+      - name: "Syntax Check"
+        run: |
+          for f in src/*.js; do
+            node --check "$f"
+          done
+      - name: "Build XPI"
+        run: scripts/build.sh
+      - name: "Upload Artifact"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tb-google-workspace-contacts
+          path: dist/*.xpi
+          if-no-files-found: error
+          retention-days: 7

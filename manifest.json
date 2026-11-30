@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Google Workspace Directory",
+  "version": "1.0.0",
+  "description": "Syncs the Google Workspace directory into a Thunderbird address book.",
+  "author": "dtayari",
+  "browser_specific_settings": {
+    "gecko": { "id": "gworkspace-directory@dtayari", "strict_min_version": "151.0" }
+  },
+  "permissions": ["addressBooks", "identity", "storage", "alarms"],
+  "host_permissions": [
+    "https://people.googleapis.com/*",
+    "https://oauth2.googleapis.com/*",
+    "https://*.googleusercontent.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "vendor/ical.min.js",
+      "src/store.js",
+      "src/auth.js",
+      "src/people.js",
+      "src/vcard.js",
+      "src/sync.js",
+      "src/background.js"
+    ]
+  },
+  "options_ui": { "page": "src/options.html", "open_in_tab": true }
+}

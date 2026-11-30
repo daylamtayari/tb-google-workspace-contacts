@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Google Workspace Directory</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+    fieldset { border: 1px solid #ccc; border-radius: 6px; margin: 0 0 1.5rem; padding: 1rem 1.25rem; }
+    legend { font-weight: 600; padding: 0 .4rem; }
+    label { display: block; margin: .5rem 0; }
+    input[type=text], input[type=password], input[type=number] { width: 100%; box-sizing: border-box; padding: .3rem; }
+    input[type=number] { width: 8rem; }
+    code { user-select: all; background: #f2f2f2; padding: .1rem .3rem; border-radius: 3px; word-break: break-all; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0 0 1rem; }
+    dt { color: #666; }
+    dd { margin: 0; }
+    .error { color: #b00020; }
+    .hint { color: #666; font-size: 12px; }
+    .warning { background: #fff4e5; border: 1px solid #f0b46c; border-radius: 6px; padding: .75rem 1rem; margin-bottom: 1.5rem; }
+    button { margin-right: .5rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1>Google Workspace Directory</h1>
+
+  <div id="permission-warning" class="warning" hidden>
+    Thunderbird has not granted access to Google's servers yet.
+    <button id="grant-permissions">Grant access</button>
+  </div>
+
+  <fieldset>
+    <legend>Status</legend>
+    <dl>
+      <dt>Account</dt><dd id="status-auth"></dd>
+      <dt>Sync</dt><dd id="status-sync"></dd>
+      <dt>Last sync</dt><dd id="status-last"></dd>
+      <dt>Contacts</dt><dd id="status-count"></dd>
+      <dt>Last result</dt><dd id="status-stats"></dd>
+      <dt>Last error</dt><dd id="status-error" class="error"></dd>
+    </dl>
+    <button id="sign-in">Sign in with Google</button>
+    <button id="sign-out">Sign out</button>
+    <button id="sync-now">Sync now</button>
+    <div id="action-error" class="error"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>OAuth client</legend>
+    <label>Client ID <input type="text" id="client-id" autocomplete="off" spellcheck="false"></label>
+    <label>Client secret <input type="password" id="client-secret" autocomplete="off"></label>
+    <button id="save-credentials">Save</button>
+    <span id="credentials-saved" class="hint" hidden>Saved.</span>
+    <p class="hint">Stored in this profile only. Changing the client ID signs you out.</p>
+    <p>Register both of these as <em>Authorized redirect URIs</em> on the Web-application OAuth client:</p>
+    <ul>
+      <li><code id="redirect-allizom"></code></li>
+      <li><code id="redirect-loopback"></code></li>
+    </ul>
+    <label><input type="checkbox" id="use-loopback"> Sign in using the loopback redirect URI (fallback if Google rejects the allizom one)</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Sync settings</legend>
+    <label>Sync every <input type="number" id="interval" min="15" step="15"> minutes</label>
+    <label><input type="checkbox" id="include-shared"> Include domain shared contacts</label>
+    <label><input type="checkbox" id="include-photos"> Include photos</label>
+    <p class="hint">Changing the contact sources forces a full resync on the next run.</p>
+  </fieldset>
+
+  <script src="store.js"></script>
+  <script src="auth.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

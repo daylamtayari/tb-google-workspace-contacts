@@ -1,0 +1,6 @@
+dist/
+*.xpi
+# local credential scratch files
+*.secret
+credentials*.json
+client_secret*.json
